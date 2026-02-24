@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobHunter | Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="navbar bg-white shadow-sm px-4 lg:px-12">
+        <div class="flex-1">
+            <a class="text-2xl font-bold text-primary">JobHunter</a>
+        </div>
+        <div class="flex-none gap-2">
+            <div class="dropdown dropdown-end">
+                <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
+                    <div class="w-10 rounded-full">
+                        <img src="https://ui-avatars.com/api/?name=Admin" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-4 lg:p-12">
+        <!-- Dashboard Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="bg-blue-100 p-6 rounded-2xl shadow-sm border border-blue-200">
+                <p class="text-gray-600 font-medium">Total Jobs</p>
+                <h2 id="stat-total" class="text-3xl font-bold text-blue-700">0</h2>
+            </div>
+            <div class="bg-green-100 p-6 rounded-2xl shadow-sm border border-green-200">
+                <p class="text-gray-600 font-medium">Interviews</p>
+                <h2 id="stat-interview" class="text-3xl font-bold text-green-700">0</h2>
+            </div>
+            <div class="bg-red-100 p-6 rounded-2xl shadow-sm border border-red-200">
+                <p class="text-gray-600 font-medium">Rejected</p>
+                <h2 id="stat-rejected" class="text-3xl font-bold text-red-700">0</h2>
+            </div>
+        </div>
+
+        <!-- Section Header -->
+        <section>
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="section-title" class="text-2xl font-bold">Available Jobs</h2>
+                <span class="badge badge-primary badge-lg p-4 font-bold" id="section-count">0</span>
+            </div>
+
+            <!-- Tabs -->
+            <div role="tablist" class="tabs tabs-boxed mb-8 bg-white p-2">
+                <a role="tab" class="tab tab-active" onclick="switchTab('all', event)">All</a>
+                <a role="tab" class="tab" onclick="switchTab('interview', event)">Interview</a>
+                <a role="tab" class="tab" onclick="switchTab('rejected', event)">Rejected</a>
+            </div>
+
+            <!-- Job Grid -->
+            <div id="job-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
